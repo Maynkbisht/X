@@ -4,10 +4,8 @@
   "description": "This guide shows how to set up the latest Tailwind CSS v4 in a normal HTML, CSS, and JavaScript project using the Tailwind CLI.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "npx tailwindcss -i ./css/input.css -o ./css/output.css --watch",
-    "dev": "vite"
-  },
+  "build": "npx tailwindcss -i ./css/input.css -o ./css/output.css"
+},
   "keywords": [],
   "author": "",
   "license": "ISC",
