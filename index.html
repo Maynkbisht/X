@@ -1,0 +1,1450 @@
+<!doctype html>
+<html lang="en" class="bg-black">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="shortcut icon" href="//abs.twimg.com/favicons/twitter.3.ico" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Variable axes (FILL) are needed so active / liked icons can be filled -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block"
+    />
+
+    <!--
+      Tailwind
+      --------
+      Works out of the box with the Play CDN below (no build needed).
+      To use your own build instead:
+        1. delete the <script src="https://cdn.tailwindcss.com"> line
+        2. uncomment the output.css link
+        3. make sure this file is in your Tailwind "content" paths,
+           then rebuild (e.g. npx tailwindcss -i ./input.css -o ./css/output.css --watch)
+      Everything uses stock utilities + arbitrary values, so no config is required.
+    -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- <link rel="stylesheet" href="./css/output.css" /> -->
+
+    <title>Home / X</title>
+  </head>
+
+  <body
+    class="min-h-screen bg-black text-[#e7e9ea] text-[15px] leading-5 antialiased [font-family:TwitterChirp,-apple-system,BlinkMacSystemFont,'Segoe_UI',Roboto,Helvetica,Arial,sans-serif]"
+  >
+    <!-- SVG sprite -->
+    <svg width="0" height="0" class="absolute" aria-hidden="true">
+      <symbol id="x-logo" viewBox="0 0 24 24">
+        <path
+          d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+        />
+      </symbol>
+      <symbol id="verified" viewBox="0 0 22 22">
+        <path
+          fill="#1d9bf0"
+          d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.854-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z"
+        />
+      </symbol>
+      <symbol id="grok" viewBox="0 0 24 24">
+        <g
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M5.5 3h13A2.5 2.5 0 0 1 21 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-13A2.5 2.5 0 0 1 5.5 3z"
+          />
+          <path d="M8 16l8-8" />
+        </g>
+      </symbol>
+    </svg>
+
+    <div class="flex justify-center min-h-screen">
+      <!-- LEFT SIDEBAR (icon rail from 501px, full labels from 1265px, hidden on phones) -->
+      <header
+        class="first sidebar hidden min-[501px]:flex sticky top-0 self-start shrink-0 h-screen w-[88px] min-[1265px]:w-[275px] flex-col justify-between items-center min-[1265px]:items-stretch px-1 min-[1265px]:px-3 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        <div class="flex flex-col items-center min-[1265px]:items-start">
+          <!-- LOGO -->
+          <a
+            href="#"
+            aria-label="X"
+            class="grid place-items-center w-[52px] h-[52px] my-0.5 rounded-full hover:bg-[#e7e9ea]/10 transition-colors"
+          >
+            <svg class="w-[30px] h-[30px] fill-white" viewBox="0 0 24 24">
+              <use href="#x-logo" />
+            </svg>
+          </a>
+
+          <nav
+            aria-label="Primary"
+            class="flex flex-col items-center min-[1265px]:items-start w-full"
+          >
+            <!-- HOME -->
+            <a
+              href="#"
+              aria-current="page"
+              class="flex items-center gap-5 p-3 rounded-full text-xl leading-6 font-bold hover:bg-[#e7e9ea]/10 transition-colors"
+            >
+              <span
+                class="material-symbols-outlined text-[28px] [font-variation-settings:'FILL'_1]"
+                >home</span
+              >
+              <span class="hidden min-[1265px]:inline pr-4">Home</span>
+            </a>
+
+            <!-- EXPLORE -->
+            <a
+              href="#"
+              class="flex items-center gap-5 p-3 rounded-full text-xl leading-6 hover:bg-[#e7e9ea]/10 transition-colors"
+            >
+              <span class="material-symbols-outlined text-[28px]">search</span>
+              <span class="hidden min-[1265px]:inline pr-4">Explore</span>
+            </a>
+
+            <!-- NOTIFICATIONS -->
+            <a
+              href="#"
+              class="flex items-center gap-5 p-3 rounded-full text-xl leading-6 hover:bg-[#e7e9ea]/10 transition-colors"
+            >
+              <span class="material-symbols-outlined text-[28px]"
+                >notifications</span
+              >
+              <span class="hidden min-[1265px]:inline pr-4">Notifications</span>
+            </a>
+
+            <!-- FOLLOW -->
+            <a
+              href="#"
+              class="flex items-center gap-5 p-3 rounded-full text-xl leading-6 hover:bg-[#e7e9ea]/10 transition-colors"
+            >
+              <span class="material-symbols-outlined text-[28px]"
+                >person_add</span
+              >
+              <span class="hidden min-[1265px]:inline pr-4">Follow</span>
+            </a>
+
+            <!-- CHAT -->
+            <a
+              href="#"
+              class="flex items-center gap-5 p-3 rounded-full text-xl leading-6 hover:bg-[#e7e9ea]/10 transition-colors"
+            >
+              <span class="material-symbols-outlined text-[28px]">chat</span>
+              <span class="hidden min-[1265px]:inline pr-4">Chat</span>
+            </a>
+
+            <!-- GROK -->
+            <a
+              href="#"
+              class="flex items-center gap-5 p-3 rounded-full text-xl leading-6 hover:bg-[#e7e9ea]/10 transition-colors"
+            >
+              <svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24">
+                <use href="#grok" />
+              </svg>
+              <span class="hidden min-[1265px]:inline pr-4">Grok</span>
+            </a>
+
+            <!-- BOOKMARKS (was HISTORY) -->
+            <a
+              href="#"
+              class="flex items-center gap-5 p-3 rounded-full text-xl leading-6 hover:bg-[#e7e9ea]/10 transition-colors"
+            >
+              <span class="material-symbols-outlined text-[28px]"
+                >bookmark</span
+              >
+              <span class="hidden min-[1265px]:inline pr-4">Bookmarks</span>
+            </a>
+
+            <!-- CREATOR -->
+            <a
+              href="#"
+              class="flex items-center gap-5 p-3 rounded-full text-xl leading-6 hover:bg-[#e7e9ea]/10 transition-colors"
+            >
+              <span class="material-symbols-outlined text-[28px]"
+                >rocket_launch</span
+              >
+              <span class="hidden min-[1265px]:inline pr-4"
+                >Creator Studio</span
+              >
+            </a>
+
+            <!-- PREMIUM -->
+            <a
+              href="#"
+              class="flex items-center gap-5 p-3 rounded-full text-xl leading-6 hover:bg-[#e7e9ea]/10 transition-colors"
+            >
+              <svg class="w-7 h-7 shrink-0 fill-current" viewBox="0 0 24 24">
+                <use href="#x-logo" />
+              </svg>
+              <span class="hidden min-[1265px]:inline pr-4">Premium</span>
+            </a>
+
+            <!-- PROFILE -->
+            <a
+              href="#"
+              class="flex items-center gap-5 p-3 rounded-full text-xl leading-6 hover:bg-[#e7e9ea]/10 transition-colors"
+            >
+              <span class="material-symbols-outlined text-[28px]">person</span>
+              <span class="hidden min-[1265px]:inline pr-4">Profile</span>
+            </a>
+
+            <!-- MORE -->
+            <a
+              href="#"
+              class="flex items-center gap-5 p-3 rounded-full text-xl leading-6 hover:bg-[#e7e9ea]/10 transition-colors"
+            >
+              <span class="material-symbols-outlined text-[28px]">pending</span>
+              <span class="hidden min-[1265px]:inline pr-4">More</span>
+            </a>
+          </nav>
+
+          <!-- POST -->
+          <button
+            id="sidebarPost"
+            type="button"
+            class="mt-4 flex items-center justify-center w-[52px] h-[52px] min-[1265px]:w-[90%] rounded-full bg-[#eff3f4] text-[#0f1419] text-[17px] font-bold hover:bg-[#d7dbdc] transition-colors"
+          >
+            <span class="hidden min-[1265px]:inline">Post</span>
+            <span
+              class="material-symbols-outlined text-[24px] min-[1265px]:!hidden"
+              >edit_square</span
+            >
+          </button>
+        </div>
+
+        <!-- PROFILE CARD (pinned to the bottom of the sidebar) -->
+        <button
+          type="button"
+          class="flex items-center gap-3 p-3 my-3 rounded-full text-left min-[1265px]:w-full hover:bg-[#e7e9ea]/10 transition-colors"
+        >
+          <img
+            class="w-10 h-10 rounded-full object-cover shrink-0 bg-[#2a2d31]"
+            src="https://media.wired.com/photos/5bae7a3f6278de2d2123479b/3:2/w_2240,c_limit/ElonMusk_18261092524731.jpg"
+            alt="Elon Musk"
+          />
+          <div class="hidden min-[1265px]:block flex-1 min-w-0">
+            <div class="font-bold truncate">Elon Musk</div>
+            <div class="text-[#71767b] truncate">@ElonMusk</div>
+          </div>
+          <span
+            class="material-symbols-outlined hidden min-[1265px]:inline text-[20px]"
+            >more_horiz</span
+          >
+        </button>
+      </header>
+
+      <!-- MIDDLE -->
+      <main
+        class="second flex-[0_1_600px] min-w-0 min-h-screen min-[501px]:border-x border-[#2f3336] pb-[calc(53px+env(safe-area-inset-bottom))] min-[501px]:pb-0"
+      >
+        <!-- Tabs (sticky; the phone top bar sits above them) -->
+        <div
+          class="sticky top-0 z-20 bg-black/65 backdrop-blur-md border-b border-[#2f3336]"
+        >
+          <div
+            class="grid grid-cols-[1fr_auto_1fr] items-center h-[53px] px-4 min-[501px]:hidden"
+          >
+            <img
+              class="w-8 h-8 rounded-full object-cover"
+              src="https://media.wired.com/photos/5bae7a3f6278de2d2123479b/3:2/w_2240,c_limit/ElonMusk_18261092524731.jpg"
+              alt="Elon Musk"
+            />
+            <svg class="w-7 h-7 fill-white" viewBox="0 0 24 24" aria-label="X">
+              <use href="#x-logo" />
+            </svg>
+            <span></span>
+          </div>
+
+          <div class="flex h-[53px]" role="tablist">
+            <button
+              role="tab"
+              aria-selected="true"
+              data-tab
+              class="group flex-1 flex items-center justify-center text-[#71767b] font-medium aria-selected:text-[#e7e9ea] aria-selected:font-bold hover:bg-[#e7e9ea]/10 transition-colors"
+            >
+              <span class="relative flex items-center h-full">
+                For you
+                <i
+                  class="hidden group-aria-selected:block absolute inset-x-0 bottom-0 h-1 rounded-full bg-[#1d9bf0]"
+                ></i>
+              </span>
+            </button>
+            <button
+              role="tab"
+              aria-selected="false"
+              data-tab
+              class="group flex-1 flex items-center justify-center text-[#71767b] font-medium aria-selected:text-[#e7e9ea] aria-selected:font-bold hover:bg-[#e7e9ea]/10 transition-colors"
+            >
+              <span class="relative flex items-center h-full">
+                Following
+                <i
+                  class="hidden group-aria-selected:block absolute inset-x-0 bottom-0 h-1 rounded-full bg-[#1d9bf0]"
+                ></i>
+              </span>
+            </button>
+            <button
+              type="button"
+              aria-label="Add feed"
+              class="grid place-items-center w-[53px] shrink-0 text-[#71767b] hover:bg-[#e7e9ea]/10 transition-colors"
+            >
+              <span class="material-symbols-outlined">add</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Compose box (hidden on phones, the floating Post button replaces it) -->
+        <div
+          id="compose"
+          class="whatshappening group hidden min-[501px]:flex gap-3 px-4 pt-3 border-b border-[#2f3336]"
+        >
+          <img
+            class="w-10 h-10 rounded-full object-cover shrink-0 bg-[#2a2d31]"
+            src="https://media.wired.com/photos/5bae7a3f6278de2d2123479b/3:2/w_2240,c_limit/ElonMusk_18261092524731.jpg"
+            alt="Elon Musk"
+          />
+          <div class="flex-1 min-w-0">
+            <textarea
+              id="composer"
+              rows="1"
+              placeholder="What's happening?"
+              aria-label="Post text"
+              class="block w-full min-h-[48px] py-3 resize-none overflow-hidden bg-transparent outline-none text-xl leading-6 text-[#e7e9ea] placeholder:text-[#71767b]"
+            ></textarea>
+
+            <div
+              class="hidden group-focus-within:flex items-center gap-1 pt-1 pb-3 mb-1 border-b border-[#2f3336] text-sm font-bold text-[#1d9bf0]"
+            >
+              <span class="material-symbols-outlined text-[18px]">public</span>
+              Everyone can reply
+            </div>
+
+            <div class="flex items-center justify-between pt-2 pb-3">
+              <div class="flex -ml-2 text-[#1d9bf0]">
+                <button
+                  type="button"
+                  aria-label="Media"
+                  class="grid place-items-center w-[34px] h-[34px] rounded-full hover:bg-[#1d9bf0]/10 transition-colors"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >image</span
+                  >
+                </button>
+                <button
+                  type="button"
+                  aria-label="GIF"
+                  class="grid place-items-center w-[34px] h-[34px] rounded-full hover:bg-[#1d9bf0]/10 transition-colors"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >gif_box</span
+                  >
+                </button>
+                <button
+                  type="button"
+                  aria-label="Grok"
+                  class="grid place-items-center w-[34px] h-[34px] rounded-full hover:bg-[#1d9bf0]/10 transition-colors"
+                >
+                  <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24">
+                    <use href="#grok" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  aria-label="Poll"
+                  class="grid place-items-center w-[34px] h-[34px] rounded-full hover:bg-[#1d9bf0]/10 transition-colors"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >poll</span
+                  >
+                </button>
+                <button
+                  type="button"
+                  aria-label="Emoji"
+                  class="grid place-items-center w-[34px] h-[34px] rounded-full hover:bg-[#1d9bf0]/10 transition-colors"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >mood</span
+                  >
+                </button>
+                <button
+                  type="button"
+                  aria-label="Schedule"
+                  class="grid place-items-center w-[34px] h-[34px] rounded-full hover:bg-[#1d9bf0]/10 transition-colors"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >schedule</span
+                  >
+                </button>
+                <button
+                  type="button"
+                  aria-label="Location"
+                  class="grid place-items-center w-[34px] h-[34px] rounded-full hover:bg-[#1d9bf0]/10 transition-colors"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >location_on</span
+                  >
+                </button>
+              </div>
+
+              <button
+                id="composePost"
+                type="button"
+                disabled
+                class="h-9 px-4 rounded-full bg-[#eff3f4] text-[#0f1419] font-bold hover:bg-[#d7dbdc] transition-colors disabled:opacity-50 disabled:cursor-default disabled:hover:bg-[#eff3f4]"
+              >
+                Post
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feed -->
+        <section id="feed" aria-label="Timeline" class="postss">
+          <!-- Post 1 -->
+          <article
+            class="flex gap-3 px-3 min-[501px]:px-4 py-3 border-b border-[#2f3336] cursor-pointer hover:bg-white/[0.03] transition-colors"
+          >
+            <!-- Avatar -->
+            <img
+              class="w-10 h-10 rounded-full object-cover shrink-0 bg-[#2a2d31]"
+              src="https://pbs.twimg.com/profile_images/2007451522557521920/RoUgUEuv_400x400.jpg"
+              alt="Umesh Kumar Yadav"
+            />
+            <!-- Entire post content -->
+            <div class="flex-1 min-w-0">
+              <!-- Header -->
+              <div class="flex items-start justify-between gap-2">
+                <!-- Name + username -->
+                <div class="flex items-center gap-1 min-w-0">
+                  <a href="#" class="font-bold truncate min-w-0 hover:underline"
+                    >Umesh Kumar Yadav</a
+                  >
+                  <svg
+                    class="w-[18px] h-[18px] shrink-0"
+                    viewBox="0 0 22 22"
+                    aria-label="Verified account"
+                  >
+                    <use href="#verified" />
+                  </svg>
+                  <span class="text-[#71767b] truncate min-w-0"
+                    >@Umesh__digital</span
+                  >
+                  <span class="text-[#71767b]">·</span>
+                  <time class="text-[#71767b] whitespace-nowrap">1h</time>
+                </div>
+                <!-- Buttons -->
+                <div class="flex shrink-0 -mt-1 -mr-2 text-[#71767b]">
+                  <button
+                    type="button"
+                    aria-label="Grok actions"
+                    class="grid place-items-center w-[34px] h-[34px] rounded-full hover:bg-[#1d9bf0]/10 hover:text-[#1d9bf0] transition-colors"
+                  >
+                    <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24">
+                      <use href="#grok" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="More"
+                    class="grid place-items-center w-[34px] h-[34px] rounded-full hover:bg-[#1d9bf0]/10 hover:text-[#1d9bf0] transition-colors"
+                  >
+                    <span class="material-symbols-outlined text-[20px]"
+                      >more_horiz</span
+                    >
+                  </button>
+                </div>
+              </div>
+
+              <!-- Description -->
+              <div class="mt-0.5 [overflow-wrap:anywhere]">
+                Liquid glass on Linux...
+              </div>
+
+              <!-- Video / img -->
+              <div
+                class="media mt-3 overflow-hidden rounded-2xl border border-[#2f3336] bg-[#16181c]"
+              >
+                <video
+                  class="block w-full h-auto"
+                  src="./mp4/terminal_glass.mp4"
+                  controls
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                ></video>
+              </div>
+
+              <!-- Post actions -->
+              <div class="flex items-center justify-between -mx-2 mt-1 -mb-1">
+                <button
+                  type="button"
+                  aria-label="Reply"
+                  class="group flex items-center text-[#71767b] text-[13px] leading-4 transition-colors hover:text-[#1d9bf0]"
+                >
+                  <span
+                    class="grid place-items-center w-[34px] h-[34px] rounded-full transition-colors group-hover:bg-[#1d9bf0]/10"
+                    ><span class="material-symbols-outlined text-[20px]"
+                      >chat_bubble</span
+                    ></span
+                  >
+                  <span data-count="100000" class="min-w-[28px] ml-px"
+                    >100K</span
+                  >
+                </button>
+                <button
+                  type="button"
+                  aria-label="Repost"
+                  aria-pressed="false"
+                  class="group flex items-center text-[#71767b] text-[13px] leading-4 transition-colors hover:text-[#00ba7c] aria-pressed:text-[#00ba7c]"
+                >
+                  <span
+                    class="grid place-items-center w-[34px] h-[34px] rounded-full transition-colors group-hover:bg-[#00ba7c]/10"
+                    ><span class="material-symbols-outlined text-[20px]"
+                      >repeat</span
+                    ></span
+                  >
+                  <span data-count="100000" class="min-w-[28px] ml-px"
+                    >100K</span
+                  >
+                </button>
+                <button
+                  type="button"
+                  aria-label="Like"
+                  aria-pressed="false"
+                  class="group flex items-center text-[#71767b] text-[13px] leading-4 transition-colors hover:text-[#f91880] aria-pressed:text-[#f91880]"
+                >
+                  <span
+                    class="grid place-items-center w-[34px] h-[34px] rounded-full transition-colors group-hover:bg-[#f91880]/10"
+                    ><span
+                      class="material-symbols-outlined text-[20px] group-aria-pressed:[font-variation-settings:'FILL'_1]"
+                      >favorite</span
+                    ></span
+                  >
+                  <span data-count="100000" class="min-w-[28px] ml-px"
+                    >100K</span
+                  >
+                </button>
+                <button
+                  type="button"
+                  aria-label="Views"
+                  class="group flex items-center text-[#71767b] text-[13px] leading-4 transition-colors hover:text-[#1d9bf0]"
+                >
+                  <span
+                    class="grid place-items-center w-[34px] h-[34px] rounded-full transition-colors group-hover:bg-[#1d9bf0]/10"
+                    ><span class="material-symbols-outlined text-[20px]"
+                      >bar_chart_4_bars</span
+                    ></span
+                  >
+                  <span data-count="100000" class="min-w-[28px] ml-px"
+                    >100K</span
+                  >
+                </button>
+                <span class="flex">
+                  <button
+                    type="button"
+                    aria-label="Bookmark"
+                    aria-pressed="false"
+                    class="group flex items-center text-[#71767b] transition-colors hover:text-[#1d9bf0] aria-pressed:text-[#1d9bf0]"
+                  >
+                    <span
+                      class="grid place-items-center w-[34px] h-[34px] rounded-full transition-colors group-hover:bg-[#1d9bf0]/10"
+                      ><span
+                        class="material-symbols-outlined text-[20px] group-aria-pressed:[font-variation-settings:'FILL'_1]"
+                        >bookmark</span
+                      ></span
+                    >
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Share"
+                    class="group flex items-center text-[#71767b] transition-colors hover:text-[#1d9bf0]"
+                  >
+                    <span
+                      class="grid place-items-center w-[34px] h-[34px] rounded-full transition-colors group-hover:bg-[#1d9bf0]/10"
+                      ><span class="material-symbols-outlined text-[20px]"
+                        >ios_share</span
+                      ></span
+                    >
+                  </button>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Post 2 -->
+          <article
+            class="flex gap-3 px-3 min-[501px]:px-4 py-3 border-b border-[#2f3336] cursor-pointer hover:bg-white/[0.03] transition-colors"
+          >
+            <!-- Avatar -->
+            <img
+              class="w-10 h-10 rounded-full object-cover shrink-0 bg-[#2a2d31]"
+              src="https://freepngimg.com/save/69462-tux-logo-operating-system-linux-free-download-image/1979x1979"
+              alt="Linux"
+            />
+            <!-- Entire post content -->
+            <div class="flex-1 min-w-0">
+              <!-- Header -->
+              <div class="flex items-start justify-between gap-2">
+                <!-- Name + username -->
+                <div class="flex items-center gap-1 min-w-0">
+                  <a href="#" class="font-bold truncate min-w-0 hover:underline"
+                    >Linux</a
+                  >
+                  <svg
+                    class="w-[18px] h-[18px] shrink-0"
+                    viewBox="0 0 22 22"
+                    aria-label="Verified account"
+                  >
+                    <use href="#verified" />
+                  </svg>
+                  <span class="text-[#71767b] truncate min-w-0">@Linux</span>
+                  <span class="text-[#71767b]">·</span>
+                  <time class="text-[#71767b] whitespace-nowrap">2h</time>
+                </div>
+                <!-- Buttons -->
+                <div class="flex shrink-0 -mt-1 -mr-2 text-[#71767b]">
+                  <button
+                    type="button"
+                    aria-label="Grok actions"
+                    class="grid place-items-center w-[34px] h-[34px] rounded-full hover:bg-[#1d9bf0]/10 hover:text-[#1d9bf0] transition-colors"
+                  >
+                    <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24">
+                      <use href="#grok" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="More"
+                    class="grid place-items-center w-[34px] h-[34px] rounded-full hover:bg-[#1d9bf0]/10 hover:text-[#1d9bf0] transition-colors"
+                  >
+                    <span class="material-symbols-outlined text-[20px]"
+                      >more_horiz</span
+                    >
+                  </button>
+                </div>
+              </div>
+
+              <!-- Description -->
+              <div class="mt-0.5 [overflow-wrap:anywhere]">
+                🐧
+                <a href="#" class="text-[#1d9bf0] hover:underline"
+                  >#facebookdown</a
+                >
+                <a href="#" class="text-[#1d9bf0] hover:underline"
+                  >#instagramdown</a
+                >
+                <a href="#" class="text-[#1d9bf0] hover:underline"
+                  >#whatsappdown</a
+                >
+              </div>
+
+              <!-- Video / img -->
+              <div
+                class="media mt-3 overflow-hidden rounded-2xl border border-[#2f3336] bg-[#16181c]"
+              >
+                <img
+                  class="block w-full h-auto"
+                  src="https://pbs.twimg.com/media/FA4XxbrVcAIloLy?format=jpg&name=medium"
+                  alt="Linux penguin meme"
+                  loading="lazy"
+                />
+              </div>
+
+              <!-- Post actions -->
+              <div class="flex items-center justify-between -mx-2 mt-1 -mb-1">
+                <button
+                  type="button"
+                  aria-label="Reply"
+                  class="group flex items-center text-[#71767b] text-[13px] leading-4 transition-colors hover:text-[#1d9bf0]"
+                >
+                  <span
+                    class="grid place-items-center w-[34px] h-[34px] rounded-full transition-colors group-hover:bg-[#1d9bf0]/10"
+                    ><span class="material-symbols-outlined text-[20px]"
+                      >chat_bubble</span
+                    ></span
+                  >
+                  <span data-count="1000000" class="min-w-[28px] ml-px"
+                    >1M</span
+                  >
+                </button>
+                <button
+                  type="button"
+                  aria-label="Repost"
+                  aria-pressed="false"
+                  class="group flex items-center text-[#71767b] text-[13px] leading-4 transition-colors hover:text-[#00ba7c] aria-pressed:text-[#00ba7c]"
+                >
+                  <span
+                    class="grid place-items-center w-[34px] h-[34px] rounded-full transition-colors group-hover:bg-[#00ba7c]/10"
+                    ><span class="material-symbols-outlined text-[20px]"
+                      >repeat</span
+                    ></span
+                  >
+                  <span data-count="1000000" class="min-w-[28px] ml-px"
+                    >1M</span
+                  >
+                </button>
+                <button
+                  type="button"
+                  aria-label="Like"
+                  aria-pressed="false"
+                  class="group flex items-center text-[#71767b] text-[13px] leading-4 transition-colors hover:text-[#f91880] aria-pressed:text-[#f91880]"
+                >
+                  <span
+                    class="grid place-items-center w-[34px] h-[34px] rounded-full transition-colors group-hover:bg-[#f91880]/10"
+                    ><span
+                      class="material-symbols-outlined text-[20px] group-aria-pressed:[font-variation-settings:'FILL'_1]"
+                      >favorite</span
+                    ></span
+                  >
+                  <span data-count="1000000" class="min-w-[28px] ml-px"
+                    >1M</span
+                  >
+                </button>
+                <button
+                  type="button"
+                  aria-label="Views"
+                  class="group flex items-center text-[#71767b] text-[13px] leading-4 transition-colors hover:text-[#1d9bf0]"
+                >
+                  <span
+                    class="grid place-items-center w-[34px] h-[34px] rounded-full transition-colors group-hover:bg-[#1d9bf0]/10"
+                    ><span class="material-symbols-outlined text-[20px]"
+                      >bar_chart_4_bars</span
+                    ></span
+                  >
+                  <span data-count="1000000" class="min-w-[28px] ml-px"
+                    >1M</span
+                  >
+                </button>
+                <span class="flex">
+                  <button
+                    type="button"
+                    aria-label="Bookmark"
+                    aria-pressed="false"
+                    class="group flex items-center text-[#71767b] transition-colors hover:text-[#1d9bf0] aria-pressed:text-[#1d9bf0]"
+                  >
+                    <span
+                      class="grid place-items-center w-[34px] h-[34px] rounded-full transition-colors group-hover:bg-[#1d9bf0]/10"
+                      ><span
+                        class="material-symbols-outlined text-[20px] group-aria-pressed:[font-variation-settings:'FILL'_1]"
+                        >bookmark</span
+                      ></span
+                    >
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Share"
+                    class="group flex items-center text-[#71767b] transition-colors hover:text-[#1d9bf0]"
+                  >
+                    <span
+                      class="grid place-items-center w-[34px] h-[34px] rounded-full transition-colors group-hover:bg-[#1d9bf0]/10"
+                      ><span class="material-symbols-outlined text-[20px]"
+                        >ios_share</span
+                      ></span
+                    >
+                  </button>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Post 3 -->
+          <article
+            class="flex gap-3 px-3 min-[501px]:px-4 py-3 border-b border-[#2f3336] cursor-pointer hover:bg-white/[0.03] transition-colors"
+          >
+            <!-- Avatar -->
+            <img
+              class="w-10 h-10 rounded-full object-cover shrink-0 bg-[#2a2d31]"
+              src="https://pbs.twimg.com/profile_images/1535420431766671360/Pwq-1eJc_400x400.jpg"
+              alt="Tim Cook"
+            />
+            <!-- Entire post content -->
+            <div class="flex-1 min-w-0">
+              <!-- Header -->
+              <div class="flex items-start justify-between gap-2">
+                <!-- Name + username -->
+                <div class="flex items-center gap-1 min-w-0">
+                  <a href="#" class="font-bold truncate min-w-0 hover:underline"
+                    >Tim Cook</a
+                  >
+                  <svg
+                    class="w-[18px] h-[18px] shrink-0"
+                    viewBox="0 0 22 22"
+                    aria-label="Verified account"
+                  >
+                    <use href="#verified" />
+                  </svg>
+                  <span class="text-[#71767b] truncate min-w-0">@tim_cook</span>
+                  <span class="text-[#71767b]">·</span>
+                  <time class="text-[#71767b] whitespace-nowrap">3h</time>
+                </div>
+                <!-- Buttons -->
+                <div class="flex shrink-0 -mt-1 -mr-2 text-[#71767b]">
+                  <button
+                    type="button"
+                    aria-label="Grok actions"
+                    class="grid place-items-center w-[34px] h-[34px] rounded-full hover:bg-[#1d9bf0]/10 hover:text-[#1d9bf0] transition-colors"
+                  >
+                    <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24">
+                      <use href="#grok" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="More"
+                    class="grid place-items-center w-[34px] h-[34px] rounded-full hover:bg-[#1d9bf0]/10 hover:text-[#1d9bf0] transition-colors"
+                  >
+                    <span class="material-symbols-outlined text-[20px]"
+                      >more_horiz</span
+                    >
+                  </button>
+                </div>
+              </div>
+
+              <!-- Description -->
+              <div class="mt-0.5 [overflow-wrap:anywhere]">
+                The new Mac mini is here. Small in size. Big on performance.
+                From everyday productivity to all things AI, it can help you do
+                it all.
+              </div>
+
+              <!-- Video / img -->
+              <div
+                class="media mt-3 overflow-hidden rounded-2xl border border-[#2f3336] bg-[#16181c]"
+              >
+                <video
+                  class="block w-full h-auto"
+                  src="./mp4/M6.mp4"
+                  controls
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                ></video>
+              </div>
+
+              <!-- Post actions -->
+              <div class="flex items-center justify-between -mx-2 mt-1 -mb-1">
+                <button
+                  type="button"
+                  aria-label="Reply"
+                  class="group flex items-center text-[#71767b] text-[13px] leading-4 transition-colors hover:text-[#1d9bf0]"
+                >
+                  <span
+                    class="grid place-items-center w-[34px] h-[34px] rounded-full transition-colors group-hover:bg-[#1d9bf0]/10"
+                    ><span class="material-symbols-outlined text-[20px]"
+                      >chat_bubble</span
+                    ></span
+                  >
+                  <span data-count="10000000" class="min-w-[28px] ml-px"
+                    >10M</span
+                  >
+                </button>
+                <button
+                  type="button"
+                  aria-label="Repost"
+                  aria-pressed="false"
+                  class="group flex items-center text-[#71767b] text-[13px] leading-4 transition-colors hover:text-[#00ba7c] aria-pressed:text-[#00ba7c]"
+                >
+                  <span
+                    class="grid place-items-center w-[34px] h-[34px] rounded-full transition-colors group-hover:bg-[#00ba7c]/10"
+                    ><span class="material-symbols-outlined text-[20px]"
+                      >repeat</span
+                    ></span
+                  >
+                  <span data-count="10000000" class="min-w-[28px] ml-px"
+                    >10M</span
+                  >
+                </button>
+                <button
+                  type="button"
+                  aria-label="Like"
+                  aria-pressed="false"
+                  class="group flex items-center text-[#71767b] text-[13px] leading-4 transition-colors hover:text-[#f91880] aria-pressed:text-[#f91880]"
+                >
+                  <span
+                    class="grid place-items-center w-[34px] h-[34px] rounded-full transition-colors group-hover:bg-[#f91880]/10"
+                    ><span
+                      class="material-symbols-outlined text-[20px] group-aria-pressed:[font-variation-settings:'FILL'_1]"
+                      >favorite</span
+                    ></span
+                  >
+                  <span data-count="10000000" class="min-w-[28px] ml-px"
+                    >10M</span
+                  >
+                </button>
+                <button
+                  type="button"
+                  aria-label="Views"
+                  class="group flex items-center text-[#71767b] text-[13px] leading-4 transition-colors hover:text-[#1d9bf0]"
+                >
+                  <span
+                    class="grid place-items-center w-[34px] h-[34px] rounded-full transition-colors group-hover:bg-[#1d9bf0]/10"
+                    ><span class="material-symbols-outlined text-[20px]"
+                      >bar_chart_4_bars</span
+                    ></span
+                  >
+                  <span data-count="10000000" class="min-w-[28px] ml-px"
+                    >10M</span
+                  >
+                </button>
+                <span class="flex">
+                  <button
+                    type="button"
+                    aria-label="Bookmark"
+                    aria-pressed="false"
+                    class="group flex items-center text-[#71767b] transition-colors hover:text-[#1d9bf0] aria-pressed:text-[#1d9bf0]"
+                  >
+                    <span
+                      class="grid place-items-center w-[34px] h-[34px] rounded-full transition-colors group-hover:bg-[#1d9bf0]/10"
+                      ><span
+                        class="material-symbols-outlined text-[20px] group-aria-pressed:[font-variation-settings:'FILL'_1]"
+                        >bookmark</span
+                      ></span
+                    >
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Share"
+                    class="group flex items-center text-[#71767b] transition-colors hover:text-[#1d9bf0]"
+                  >
+                    <span
+                      class="grid place-items-center w-[34px] h-[34px] rounded-full transition-colors group-hover:bg-[#1d9bf0]/10"
+                      ><span class="material-symbols-outlined text-[20px]"
+                        >ios_share</span
+                      ></span
+                    >
+                  </button>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Post 4 -->
+          <article
+            class="flex gap-3 px-3 min-[501px]:px-4 py-3 border-b border-[#2f3336] cursor-pointer hover:bg-white/[0.03] transition-colors"
+          >
+            <!-- Avatar -->
+            <img
+              class="w-10 h-10 rounded-full object-cover shrink-0 bg-[#2a2d31]"
+              src="https://pbs.twimg.com/profile_images/2012714142877044736/_6qWAbnU_400x400.jpg"
+              alt="Veee"
+            />
+            <!-- Entire post content -->
+            <div class="flex-1 min-w-0">
+              <!-- Header -->
+              <div class="flex items-start justify-between gap-2">
+                <!-- Name + username -->
+                <div class="flex items-center gap-1 min-w-0">
+                  <a href="#" class="font-bold truncate min-w-0 hover:underline"
+                    >Veee</a
+                  >
+                  <svg
+                    class="w-[18px] h-[18px] shrink-0"
+                    viewBox="0 0 22 22"
+                    aria-label="Verified account"
+                  >
+                    <use href="#verified" />
+                  </svg>
+                  <span class="text-[#71767b] truncate min-w-0"
+                    >@vikktorrrre</span
+                  >
+                  <span class="text-[#71767b]">·</span>
+                  <time class="text-[#71767b] whitespace-nowrap">4h</time>
+                </div>
+                <!-- Buttons -->
+                <div class="flex shrink-0 -mt-1 -mr-2 text-[#71767b]">
+                  <button
+                    type="button"
+                    aria-label="Grok actions"
+                    class="grid place-items-center w-[34px] h-[34px] rounded-full hover:bg-[#1d9bf0]/10 hover:text-[#1d9bf0] transition-colors"
+                  >
+                    <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24">
+                      <use href="#grok" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="More"
+                    class="grid place-items-center w-[34px] h-[34px] rounded-full hover:bg-[#1d9bf0]/10 hover:text-[#1d9bf0] transition-colors"
+                  >
+                    <span class="material-symbols-outlined text-[20px]"
+                      >more_horiz</span
+                    >
+                  </button>
+                </div>
+              </div>
+
+              <!-- Description -->
+              <div class="mt-0.5 [overflow-wrap:anywhere]">
+                <p>ChatGPT Student Offer is back!</p>
+                <p class="mt-4">
+                  Eligible students can get 4 months of ChatGPT Plus for free
+                  (up to $80 value)
+                </p>
+                <p class="mt-4">How to claim:</p>
+                <p>- Visit the student offer page:</p>
+                <p>
+                  <a href="#" class="text-[#1d9bf0] hover:underline"
+                    >chatgpt.com/students/2026</a
+                  >
+                </p>
+                <p>- Verify your student status through SheerID</p>
+                <p>- Once approved, activate your 4-month free Plus access</p>
+                <p>
+                  <a href="#" class="text-[#1d9bf0] hover:underline"
+                    >Show more</a
+                  >
+                </p>
+              </div>
+
+              <!-- Video / img -->
+              <div
+                class="media mt-3 overflow-hidden rounded-2xl border border-[#2f3336] bg-[#16181c]"
+              >
+                <video
+                  class="block w-full h-auto"
+                  src="./mp4/student_offer.mp4"
+                  controls
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                ></video>
+              </div>
+
+              <!-- Post actions -->
+              <div class="flex items-center justify-between -mx-2 mt-1 -mb-1">
+                <button
+                  type="button"
+                  aria-label="Reply"
+                  class="group flex items-center text-[#71767b] text-[13px] leading-4 transition-colors hover:text-[#1d9bf0]"
+                >
+                  <span
+                    class="grid place-items-center w-[34px] h-[34px] rounded-full transition-colors group-hover:bg-[#1d9bf0]/10"
+                    ><span class="material-symbols-outlined text-[20px]"
+                      >chat_bubble</span
+                    ></span
+                  >
+                  <span data-count="1000000000" class="min-w-[28px] ml-px"
+                    >1B</span
+                  >
+                </button>
+                <button
+                  type="button"
+                  aria-label="Repost"
+                  aria-pressed="false"
+                  class="group flex items-center text-[#71767b] text-[13px] leading-4 transition-colors hover:text-[#00ba7c] aria-pressed:text-[#00ba7c]"
+                >
+                  <span
+                    class="grid place-items-center w-[34px] h-[34px] rounded-full transition-colors group-hover:bg-[#00ba7c]/10"
+                    ><span class="material-symbols-outlined text-[20px]"
+                      >repeat</span
+                    ></span
+                  >
+                  <span data-count="1000000000" class="min-w-[28px] ml-px"
+                    >1B</span
+                  >
+                </button>
+                <button
+                  type="button"
+                  aria-label="Like"
+                  aria-pressed="false"
+                  class="group flex items-center text-[#71767b] text-[13px] leading-4 transition-colors hover:text-[#f91880] aria-pressed:text-[#f91880]"
+                >
+                  <span
+                    class="grid place-items-center w-[34px] h-[34px] rounded-full transition-colors group-hover:bg-[#f91880]/10"
+                    ><span
+                      class="material-symbols-outlined text-[20px] group-aria-pressed:[font-variation-settings:'FILL'_1]"
+                      >favorite</span
+                    ></span
+                  >
+                  <span data-count="1000000000" class="min-w-[28px] ml-px"
+                    >1B</span
+                  >
+                </button>
+                <button
+                  type="button"
+                  aria-label="Views"
+                  class="group flex items-center text-[#71767b] text-[13px] leading-4 transition-colors hover:text-[#1d9bf0]"
+                >
+                  <span
+                    class="grid place-items-center w-[34px] h-[34px] rounded-full transition-colors group-hover:bg-[#1d9bf0]/10"
+                    ><span class="material-symbols-outlined text-[20px]"
+                      >bar_chart_4_bars</span
+                    ></span
+                  >
+                  <span data-count="1000000000" class="min-w-[28px] ml-px"
+                    >1B</span
+                  >
+                </button>
+                <span class="flex">
+                  <button
+                    type="button"
+                    aria-label="Bookmark"
+                    aria-pressed="false"
+                    class="group flex items-center text-[#71767b] transition-colors hover:text-[#1d9bf0] aria-pressed:text-[#1d9bf0]"
+                  >
+                    <span
+                      class="grid place-items-center w-[34px] h-[34px] rounded-full transition-colors group-hover:bg-[#1d9bf0]/10"
+                      ><span
+                        class="material-symbols-outlined text-[20px] group-aria-pressed:[font-variation-settings:'FILL'_1]"
+                        >bookmark</span
+                      ></span
+                    >
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Share"
+                    class="group flex items-center text-[#71767b] transition-colors hover:text-[#1d9bf0]"
+                  >
+                    <span
+                      class="grid place-items-center w-[34px] h-[34px] rounded-full transition-colors group-hover:bg-[#1d9bf0]/10"
+                      ><span class="material-symbols-outlined text-[20px]"
+                        >ios_share</span
+                      ></span
+                    >
+                  </button>
+                </span>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <!-- RIGHT (hidden under 1080px) -->
+      <aside
+        aria-label="Trends and suggestions"
+        class="third hidden min-[1080px]:block shrink-0 w-[350px] ml-[26px] sticky top-0 self-start max-h-screen overflow-y-auto pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        <!-- Search -->
+        <div class="search sticky top-0 z-[5] py-1 bg-black">
+          <label
+            class="flex items-center gap-3 h-11 px-4 rounded-full border border-transparent bg-[#202327] text-[#71767b] focus-within:bg-black focus-within:border-[#1d9bf0] focus-within:text-[#1d9bf0]"
+          >
+            <span class="material-symbols-outlined text-[20px]">search</span>
+            <input
+              type="search"
+              placeholder="Search"
+              aria-label="Search"
+              class="flex-1 min-w-0 bg-transparent outline-none text-[#e7e9ea] placeholder:text-[#71767b]"
+            />
+          </label>
+        </div>
+
+        <!-- Subscribe to Premium -->
+        <section
+          class="subscribetopremium mt-4 overflow-hidden rounded-2xl border border-[#2f3336]"
+        >
+          <h2 class="px-4 py-3 text-xl leading-6 font-extrabold">
+            Subscribe to Premium
+          </h2>
+          <p class="px-4">
+            Get rid of ads, see your analytics, boost your replies and unlock
+            20+ features.
+          </p>
+          <button
+            type="button"
+            class="mx-4 mt-3 mb-4 h-9 px-4 rounded-full bg-[#1d9bf0] text-white font-bold hover:bg-[#1a8cd8] transition-colors"
+          >
+            Subscribe
+          </button>
+        </section>
+
+        <!-- What's happening -->
+        <section
+          class="whats mt-4 overflow-hidden rounded-2xl border border-[#2f3336]"
+        >
+          <h2 class="px-4 py-3 text-xl leading-6 font-extrabold">
+            What's happening
+          </h2>
+
+          <!-- TREND 1 -->
+          <div
+            class="item flex items-start justify-between px-4 py-3 cursor-pointer hover:bg-white/[0.03] transition-colors"
+          >
+            <div>
+              <small class="block text-[13px] leading-4 text-[#71767b]"
+                >Trending in India</small
+              >
+              <b class="block font-bold">Tim Cook</b>
+            </div>
+            <button
+              type="button"
+              aria-label="More"
+              class="grid place-items-center w-[34px] h-[34px] -mt-2 -mr-2 rounded-full text-[#71767b] hover:bg-[#1d9bf0]/10 hover:text-[#1d9bf0] transition-colors"
+            >
+              <span class="material-symbols-outlined text-[20px]"
+                >more_horiz</span
+              >
+            </button>
+          </div>
+
+          <!-- TREND 2 -->
+          <div
+            class="item flex items-start justify-between px-4 py-3 cursor-pointer hover:bg-white/[0.03] transition-colors"
+          >
+            <div>
+              <small class="block text-[13px] leading-4 text-[#71767b]"
+                >Trending in India</small
+              >
+              <b class="block font-bold">International Football</b>
+            </div>
+            <button
+              type="button"
+              aria-label="More"
+              class="grid place-items-center w-[34px] h-[34px] -mt-2 -mr-2 rounded-full text-[#71767b] hover:bg-[#1d9bf0]/10 hover:text-[#1d9bf0] transition-colors"
+            >
+              <span class="material-symbols-outlined text-[20px]"
+                >more_horiz</span
+              >
+            </button>
+          </div>
+
+          <!-- TREND 3 -->
+          <div
+            class="item flex items-start justify-between px-4 py-3 cursor-pointer hover:bg-white/[0.03] transition-colors"
+          >
+            <div>
+              <small class="block text-[13px] leading-4 text-[#71767b]"
+                >Sports · Trending</small
+              >
+              <b class="block font-bold">Tottenham</b>
+            </div>
+            <button
+              type="button"
+              aria-label="More"
+              class="grid place-items-center w-[34px] h-[34px] -mt-2 -mr-2 rounded-full text-[#71767b] hover:bg-[#1d9bf0]/10 hover:text-[#1d9bf0] transition-colors"
+            >
+              <span class="material-symbols-outlined text-[20px]"
+                >more_horiz</span
+              >
+            </button>
+          </div>
+
+          <!-- TREND 4 -->
+          <div
+            class="item flex items-start justify-between px-4 py-3 cursor-pointer hover:bg-white/[0.03] transition-colors"
+          >
+            <div>
+              <small class="block text-[13px] leading-4 text-[#71767b]"
+                >Trending in India</small
+              >
+              <b class="block font-bold">Happy Retirement</b>
+            </div>
+            <button
+              type="button"
+              aria-label="More"
+              class="grid place-items-center w-[34px] h-[34px] -mt-2 -mr-2 rounded-full text-[#71767b] hover:bg-[#1d9bf0]/10 hover:text-[#1d9bf0] transition-colors"
+            >
+              <span class="material-symbols-outlined text-[20px]"
+                >more_horiz</span
+              >
+            </button>
+          </div>
+
+          <!-- SHOW MORE -->
+          <a
+            href="#"
+            class="block p-4 text-[#1d9bf0] hover:bg-white/[0.03] transition-colors"
+            >Show more</a
+          >
+        </section>
+
+        <!-- Who to follow -->
+        <section
+          class="whotofollow mt-4 overflow-hidden rounded-2xl border border-[#2f3336]"
+        >
+          <h2 class="px-4 py-3 text-xl leading-6 font-extrabold">
+            Who to follow
+          </h2>
+
+          <!-- 1 -->
+          <div
+            class="item flex items-center gap-3 px-4 py-3 cursor-pointer hover:bg-white/[0.03] transition-colors"
+          >
+            <img
+              class="w-10 h-10 rounded-full object-cover shrink-0 bg-[#2a2d31]"
+              src="https://www.aljazeera.com/wp-content/uploads/2022/11/000_32MW8J9.jpg?resize=770%2C513&quality=80"
+              alt="Elon Musk"
+            />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-0.5">
+                <span class="font-bold truncate hover:underline"
+                  >Elon Musk</span
+                >
+                <svg
+                  class="w-[18px] h-[18px] shrink-0"
+                  viewBox="0 0 22 22"
+                  aria-label="Verified account"
+                >
+                  <use href="#verified" />
+                </svg>
+              </div>
+              <div class="text-[#71767b] truncate">@elonmusk</div>
+            </div>
+            <button
+              type="button"
+              data-follow
+              aria-pressed="false"
+              class="shrink-0 h-8 px-4 rounded-full bg-[#eff3f4] text-[#0f1419] text-sm font-bold transition-colors hover:bg-[#d7dbdc] aria-pressed:bg-transparent aria-pressed:text-[#e7e9ea] aria-pressed:border aria-pressed:border-[#536471] aria-pressed:hover:bg-[#f4212e]/10 aria-pressed:hover:text-[#f4212e] aria-pressed:hover:border-[#f4212e]/40"
+            >
+              Follow
+            </button>
+          </div>
+
+          <!-- 2 -->
+          <div
+            class="item flex items-center gap-3 px-4 py-3 cursor-pointer hover:bg-white/[0.03] transition-colors"
+          >
+            <img
+              class="w-10 h-10 rounded-full object-cover shrink-0 bg-[#2a2d31]"
+              src="https://i.etsystatic.com/20354514/r/il/d1ae68/5995122687/il_570xN.5995122687_92mw.jpg"
+              alt="Tesla"
+            />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-0.5">
+                <span class="font-bold truncate hover:underline">Tesla</span>
+                <svg
+                  class="w-[18px] h-[18px] shrink-0"
+                  viewBox="0 0 22 22"
+                  aria-label="Verified account"
+                >
+                  <use href="#verified" />
+                </svg>
+              </div>
+              <div class="text-[#71767b] truncate">@tesla</div>
+            </div>
+            <button
+              type="button"
+              data-follow
+              aria-pressed="false"
+              class="shrink-0 h-8 px-4 rounded-full bg-[#eff3f4] text-[#0f1419] text-sm font-bold transition-colors hover:bg-[#d7dbdc] aria-pressed:bg-transparent aria-pressed:text-[#e7e9ea] aria-pressed:border aria-pressed:border-[#536471] aria-pressed:hover:bg-[#f4212e]/10 aria-pressed:hover:text-[#f4212e] aria-pressed:hover:border-[#f4212e]/40"
+            >
+              Follow
+            </button>
+          </div>
+
+          <!-- 3 -->
+          <div
+            class="item flex items-center gap-3 px-4 py-3 cursor-pointer hover:bg-white/[0.03] transition-colors"
+          >
+            <img
+              class="w-10 h-10 rounded-full object-cover shrink-0 bg-[#2a2d31]"
+              src="https://cdn.dribbble.com/userupload/27492070/file/still-c7ca507cf8b1a9185d99dde8d2a775bc.gif"
+              alt="SpaceX"
+            />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-0.5">
+                <span class="font-bold truncate hover:underline">SpaceX</span>
+                <svg
+                  class="w-[18px] h-[18px] shrink-0"
+                  viewBox="0 0 22 22"
+                  aria-label="Verified account"
+                >
+                  <use href="#verified" />
+                </svg>
+              </div>
+              <div class="text-[#71767b] truncate">@spacex</div>
+            </div>
+            <button
+              type="button"
+              data-follow
+              aria-pressed="false"
+              class="shrink-0 h-8 px-4 rounded-full bg-[#eff3f4] text-[#0f1419] text-sm font-bold transition-colors hover:bg-[#d7dbdc] aria-pressed:bg-transparent aria-pressed:text-[#e7e9ea] aria-pressed:border aria-pressed:border-[#536471] aria-pressed:hover:bg-[#f4212e]/10 aria-pressed:hover:text-[#f4212e] aria-pressed:hover:border-[#f4212e]/40"
+            >
+              Follow
+            </button>
+          </div>
+
+          <!-- SHOW MORE -->
+          <a
+            href="#"
+            class="block p-4 text-[#1d9bf0] hover:bg-white/[0.03] transition-colors"
+            >Show more</a
+          >
+        </section>
+
+        <footer
+          class="flex flex-wrap gap-x-3 gap-y-1 p-4 text-[13px] leading-4 text-[#71767b]"
+        >
+          <a href="#" class="hover:underline">Terms of Service</a>
+          <a href="#" class="hover:underline">Privacy Policy</a>
+          <a href="#" class="hover:underline">Cookie Policy</a>
+          <a href="#" class="hover:underline">Accessibility</a>
+          <a href="#" class="hover:underline">Ads info</a>
+          <a href="#" class="hover:underline">More …</a>
+          <span>© 2026 X Corp.</span>
+        </footer>
+      </aside>
+    </div>
+
+    <!-- ================= PHONE: bottom tab bar + floating Post ================= -->
+    <nav
+      aria-label="Primary"
+      class="min-[501px]:hidden fixed inset-x-0 bottom-0 z-50 flex justify-around h-[calc(53px+env(safe-area-inset-bottom))] pb-[env(safe-area-inset-bottom)] bg-black/85 backdrop-blur-md border-t border-[#2f3336]"
+    >
+      <a
+        href="#"
+        aria-label="Home"
+        aria-current="page"
+        class="flex-1 grid place-items-center h-[53px]"
+      >
+        <span
+          class="material-symbols-outlined text-[26px] [font-variation-settings:'FILL'_1]"
+          >home</span
+        >
+      </a>
+      <a
+        href="#"
+        aria-label="Explore"
+        class="flex-1 grid place-items-center h-[53px]"
+      >
+        <span class="material-symbols-outlined text-[26px]">search</span>
+      </a>
+      <a
+        href="#"
+        aria-label="Grok"
+        class="flex-1 grid place-items-center h-[53px]"
+      >
+        <svg class="w-[26px] h-[26px]" viewBox="0 0 24 24">
+          <use href="#grok" />
+        </svg>
+      </a>
+      <a
+        href="#"
+        aria-label="Notifications"
+        class="flex-1 grid place-items-center h-[53px]"
+      >
+        <span class="material-symbols-outlined text-[26px]">notifications</span>
+      </a>
+      <a
+        href="#"
+        aria-label="Chat"
+        class="flex-1 grid place-items-center h-[53px]"
+      >
+        <span class="material-symbols-outlined text-[26px]">chat</span>
+      </a>
+    </nav>
+
+    <button
+      id="fab"
+      type="button"
+      aria-label="Post"
+      class="min-[501px]:hidden fixed right-4 bottom-[calc(69px+env(safe-area-inset-bottom))] z-[51] flex items-center justify-center w-14 h-14 rounded-full bg-[#eff3f4] text-[#0f1419] shadow-[0_0_12px_rgba(255,255,255,0.18)]"
+    >
+      <span class="material-symbols-outlined">edit_square</span>
+    </button>
+
+  </body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "x",
+  "version": "1.0.0",
+  "description": "This guide shows how to set up the latest Tailwind CSS v4 in a normal HTML, CSS, and JavaScript project using the Tailwind CLI.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "npx tailwindcss -i ./css/input.css -o ./css/output.css --watch",
+    "dev": "vite"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "tailwindcss": "^4.3.3",
+    "vite": "^8.2.1"
+  }
+}
